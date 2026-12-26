@@ -10,33 +10,193 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CalendarRouteImport } from './routes/calendar'
+import { Route as InboxRouteImport } from './routes/inbox'
+import { Route as MaintenanceRouteImport } from './routes/maintenance'
+import { Route as OperationsRouteImport } from './routes/operations'
+import { Route as PropertiesRouteImport } from './routes/properties'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as FrontDeskArrivalsRouteImport } from './routes/front-desk.arrivals'
+import { Route as FrontDeskDeparturesRouteImport } from './routes/front-desk.departures'
+import { Route as FrontDeskInHouseRouteImport } from './routes/front-desk.in-house'
+import { Route as GuestsIndexRouteImport } from './routes/guests.index'
+import { Route as GuestsIdRouteImport } from './routes/guests.$id'
+import { Route as ReservationsIdRouteImport } from './routes/reservations.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendarRoute = CalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InboxRoute = InboxRouteImport.update({
+  id: '/inbox',
+  path: '/inbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaintenanceRoute = MaintenanceRouteImport.update({
+  id: '/maintenance',
+  path: '/maintenance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OperationsRoute = OperationsRouteImport.update({
+  id: '/operations',
+  path: '/operations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropertiesRoute = PropertiesRouteImport.update({
+  id: '/properties',
+  path: '/properties',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrontDeskArrivalsRoute = FrontDeskArrivalsRouteImport.update({
+  id: '/front-desk/arrivals',
+  path: '/front-desk/arrivals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrontDeskDeparturesRoute = FrontDeskDeparturesRouteImport.update({
+  id: '/front-desk/departures',
+  path: '/front-desk/departures',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrontDeskInHouseRoute = FrontDeskInHouseRouteImport.update({
+  id: '/front-desk/in-house',
+  path: '/front-desk/in-house',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuestsIndexRoute = GuestsIndexRouteImport.update({
+  id: '/guests/',
+  path: '/guests/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuestsIdRoute = GuestsIdRouteImport.update({
+  id: '/guests/$id',
+  path: '/guests/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReservationsIdRoute = ReservationsIdRouteImport.update({
+  id: '/reservations/$id',
+  path: '/reservations/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
+  '/inbox': typeof InboxRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/operations': typeof OperationsRoute
+  '/properties': typeof PropertiesRoute
+  '/settings': typeof SettingsRoute
+  '/front-desk/arrivals': typeof FrontDeskArrivalsRoute
+  '/front-desk/departures': typeof FrontDeskDeparturesRoute
+  '/front-desk/in-house': typeof FrontDeskInHouseRoute
+  '/guests/$id': typeof GuestsIdRoute
+  '/reservations/$id': typeof ReservationsIdRoute
+  '/guests/': typeof GuestsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
+  '/inbox': typeof InboxRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/operations': typeof OperationsRoute
+  '/properties': typeof PropertiesRoute
+  '/settings': typeof SettingsRoute
+  '/front-desk/arrivals': typeof FrontDeskArrivalsRoute
+  '/front-desk/departures': typeof FrontDeskDeparturesRoute
+  '/front-desk/in-house': typeof FrontDeskInHouseRoute
+  '/guests/$id': typeof GuestsIdRoute
+  '/reservations/$id': typeof ReservationsIdRoute
+  '/guests': typeof GuestsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
+  '/inbox': typeof InboxRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/operations': typeof OperationsRoute
+  '/properties': typeof PropertiesRoute
+  '/settings': typeof SettingsRoute
+  '/front-desk/arrivals': typeof FrontDeskArrivalsRoute
+  '/front-desk/departures': typeof FrontDeskDeparturesRoute
+  '/front-desk/in-house': typeof FrontDeskInHouseRoute
+  '/guests/$id': typeof GuestsIdRoute
+  '/reservations/$id': typeof ReservationsIdRoute
+  '/guests/': typeof GuestsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/calendar'
+    | '/inbox'
+    | '/maintenance'
+    | '/operations'
+    | '/properties'
+    | '/settings'
+    | '/front-desk/arrivals'
+    | '/front-desk/departures'
+    | '/front-desk/in-house'
+    | '/guests/$id'
+    | '/reservations/$id'
+    | '/guests/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/calendar'
+    | '/inbox'
+    | '/maintenance'
+    | '/operations'
+    | '/properties'
+    | '/settings'
+    | '/front-desk/arrivals'
+    | '/front-desk/departures'
+    | '/front-desk/in-house'
+    | '/guests/$id'
+    | '/reservations/$id'
+    | '/guests'
+  id:
+    | '__root__'
+    | '/'
+    | '/calendar'
+    | '/inbox'
+    | '/maintenance'
+    | '/operations'
+    | '/properties'
+    | '/settings'
+    | '/front-desk/arrivals'
+    | '/front-desk/departures'
+    | '/front-desk/in-house'
+    | '/guests/$id'
+    | '/reservations/$id'
+    | '/guests/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CalendarRoute: typeof CalendarRoute
+  InboxRoute: typeof InboxRoute
+  MaintenanceRoute: typeof MaintenanceRoute
+  OperationsRoute: typeof OperationsRoute
+  PropertiesRoute: typeof PropertiesRoute
+  SettingsRoute: typeof SettingsRoute
+  FrontDeskArrivalsRoute: typeof FrontDeskArrivalsRoute
+  FrontDeskDeparturesRoute: typeof FrontDeskDeparturesRoute
+  FrontDeskInHouseRoute: typeof FrontDeskInHouseRoute
+  GuestsIdRoute: typeof GuestsIdRoute
+  ReservationsIdRoute: typeof ReservationsIdRoute
+  GuestsIndexRoute: typeof GuestsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +208,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendar': {
+      id: '/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof CalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inbox': {
+      id: '/inbox'
+      path: '/inbox'
+      fullPath: '/inbox'
+      preLoaderRoute: typeof InboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maintenance': {
+      id: '/maintenance'
+      path: '/maintenance'
+      fullPath: '/maintenance'
+      preLoaderRoute: typeof MaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/operations': {
+      id: '/operations'
+      path: '/operations'
+      fullPath: '/operations'
+      preLoaderRoute: typeof OperationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/properties': {
+      id: '/properties'
+      path: '/properties'
+      fullPath: '/properties'
+      preLoaderRoute: typeof PropertiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/front-desk/arrivals': {
+      id: '/front-desk/arrivals'
+      path: '/front-desk/arrivals'
+      fullPath: '/front-desk/arrivals'
+      preLoaderRoute: typeof FrontDeskArrivalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/front-desk/departures': {
+      id: '/front-desk/departures'
+      path: '/front-desk/departures'
+      fullPath: '/front-desk/departures'
+      preLoaderRoute: typeof FrontDeskDeparturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/front-desk/in-house': {
+      id: '/front-desk/in-house'
+      path: '/front-desk/in-house'
+      fullPath: '/front-desk/in-house'
+      preLoaderRoute: typeof FrontDeskInHouseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guests/': {
+      id: '/guests/'
+      path: '/guests'
+      fullPath: '/guests/'
+      preLoaderRoute: typeof GuestsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guests/$id': {
+      id: '/guests/$id'
+      path: '/guests/$id'
+      fullPath: '/guests/$id'
+      preLoaderRoute: typeof GuestsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reservations/$id': {
+      id: '/reservations/$id'
+      path: '/reservations/$id'
+      fullPath: '/reservations/$id'
+      preLoaderRoute: typeof ReservationsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CalendarRoute: CalendarRoute,
+  InboxRoute: InboxRoute,
+  MaintenanceRoute: MaintenanceRoute,
+  OperationsRoute: OperationsRoute,
+  PropertiesRoute: PropertiesRoute,
+  SettingsRoute: SettingsRoute,
+  FrontDeskArrivalsRoute: FrontDeskArrivalsRoute,
+  FrontDeskDeparturesRoute: FrontDeskDeparturesRoute,
+  FrontDeskInHouseRoute: FrontDeskInHouseRoute,
+  GuestsIdRoute: GuestsIdRoute,
+  ReservationsIdRoute: ReservationsIdRoute,
+  GuestsIndexRoute: GuestsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
